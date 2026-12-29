@@ -758,6 +758,31 @@ img.ld.ok { opacity: 1; }
 .duo-blur { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; overflow: hidden; }
 .duo-blur .duo-img { filter: none; animation: none !important; -webkit-mask-image: none !important; mask-image: none !important; z-index: auto; }
 </style>
+<!-- Etiqueta do Google (Google Ads)
+     Preencha os dois valores abaixo com os dados da conta do Google Ads do escritório:
+     - ADS_ID: o ID da etiqueta, no formato AW-123456789
+     - WA_LABEL: o rótulo da conversão "Clique no WhatsApp" (a parte depois da barra em send_to: 'AW-123456789/AbCdEf...')
+     Enquanto ADS_ID estiver vazio, nada do Google é carregado. -->
+<script>
+  window.GADS = { ADS_ID: "", WA_LABEL: "" };
+  (function (c) {
+    if (!c.ADS_ID) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + c.ADS_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", c.ADS_ID);
+    /* Conta uma conversão a cada clique em qualquer botão ou link de WhatsApp da página */
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+      if (!a || !c.WA_LABEL) return;
+      gtag("event", "conversion", { send_to: c.ADS_ID + "/" + c.WA_LABEL, transport_type: "beacon" });
+    }, true);
+  })(window.GADS);
+</script>
 </head>
 <body>
 
